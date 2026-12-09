@@ -48,6 +48,14 @@
     border-color: #000000;
 }
 
+.cell[data-flagged="true"]::after {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    background: url("img/flag.png") center / contain no-repeat;
+    pointer-events: none;
+}
+
 .cell[data-near="1"] { color: #1552b5; }
 .cell[data-near="2"] { color: #087427; }
 .cell[data-near="3"] { color: #b52a19; }
@@ -71,13 +79,28 @@
     background-color: #ffa468;
 }
 
+#win-screen {
+    margin: 16px auto;
+    padding: 16px;
+    max-width: 680px;
+    text-align: center;
+    background-color: #fff3c4;
+    border: 2px solid #d6a800;
+    border-radius: 12px;
+}
+
+#win-screen h2 {
+    margin: 0;
+}
+
 #win-image {
     display: block;
     width: min(680px, 90vw);
     height: auto;
-    margin: 16px auto;
+    margin: 16px auto 0;
 }
 
+#win-screen[hidden],
 #win-image[hidden] { display: none; }
 
 @media (max-width: 600px) {

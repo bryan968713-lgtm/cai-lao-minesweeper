@@ -3,6 +3,7 @@ const recordDisplay = document.getElementById("record");
 const timerDisplay = document.getElementById("timer");
 const remainingDisplay = document.getElementById("remaining");
 const board = document.getElementById("board");
+const winScreen = document.getElementById("win-screen");
 const winImage = document.getElementById("win-image");
 const flagModeButton = document.getElementById("flag-mode");
 const devModeButton = document.getElementById("dev-mode");
@@ -56,11 +57,11 @@ function formatTime(milliseconds) {
     const tenths = Math.floor(milliseconds / 100);
     const minutes = Math.floor(tenths / 600);
     const seconds = String(Math.floor(tenths / 10) % 60).padStart(2, "0");
-    return minutes + ':' + seconds + '.' + (tenths % 10);
+    return `${minutes}:${seconds}.${tenths % 10}`;
 }
 
 function recordKey() {
-    return 'minesweeper-best-' + currentRows + 'x' + currentColumn + '-' + currentBombCount;
+    return `minesweeper-best-${currentRows}x${currentColumn}-${currentBombCount}`;
 }
 
 function showRecord() {
@@ -86,7 +87,8 @@ function toggleFlag(cell) {
     if (!cell || currentRows === null || gameWon || gameOver || cell.dataset.clicked === "true") return;
     const flagged = cell.dataset.flagged === "true";
     cell.dataset.flagged = String(!flagged);
-    cell.textContent = flagged ? cell.dataset.number : "🚩";
+    cell.textContent = flagged ? cell.dataset.number : "";
+    cell.setAttribute("aria-label", `第${cell.dataset.number}格${flagged ? "" : "，已插旗"}`);
     flagsCount += flagged ? -1 : 1;
     remainingDisplay.textContent = currentBombCount - flagsCount;
 }
@@ -138,10 +140,13 @@ function placeBombs(firstIndex) {
 
 function revealBombs() {
     bombs.forEach((index) => {
-        board.children[index].textContent = "💣";
+        const cell = board.children[index];
+        cell.dataset.flagged = "false";
+        cell.textContent = "💣";
     });
     for (const cell of board.children) {
         if (cell.dataset.flagged === "true" && cell.dataset.bomb !== "true") {
+            cell.dataset.flagged = "false";
             cell.textContent = "❌";
             cell.classList.add("wrong-flag");
         }
@@ -160,8 +165,8 @@ function finishWin() {
         showRecord();
     }
     revealBombs();
+    winScreen.hidden = false;
     if (winImage.dataset.missing !== "true") winImage.hidden = false;
-    requestAnimationFrame(() => requestAnimationFrame(() => alert("勝利！")));
 }
 
 function reveal(index) {
@@ -231,6 +236,7 @@ function startGame(rows, column, bombCount) {
     board.innerHTML = "";
     board.style.setProperty("--column", column);
     board.classList.toggle("dev-mode", devMode);
+    winScreen.hidden = true;
     winImage.hidden = true;
     showRecord();
 
@@ -241,6 +247,7 @@ function startGame(rows, column, bombCount) {
         cell.dataset.clicked = "false";
         cell.dataset.flagged = "false";
         cell.dataset.number = i + 1;
+        cell.setAttribute("aria-label", `第${i + 1}格`);
         cell.textContent = cell.dataset.number;
         cell.dataset.coordinates = getCoordinates(i);
 
