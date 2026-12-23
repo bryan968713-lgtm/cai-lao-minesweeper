@@ -52,7 +52,7 @@
     content: "";
     position: absolute;
     inset: 3px;
-    background: url("img/flag.png") center / contain no-repeat;
+    background: url("flag.png") center / contain no-repeat;
     pointer-events: none;
 }
 
@@ -101,7 +101,32 @@
 }
 
 #win-screen[hidden],
-#win-image[hidden] { display: none; }
+#win-image[hidden],
+#game-over-screen[hidden] { display: none; }
+
+#game-over-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: grid;
+    place-content: center;
+    gap: 16px;
+    text-align: center;
+    background: rgba(20, 20, 20, 0.72);
+    color: #ffffff;
+}
+
+#game-over-screen h2 {
+    margin: 0;
+    font-size: 48px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+#game-over-reset {
+    justify-self: center;
+    padding: 10px 20px;
+    font-size: 18px;
+}
 
 @media (max-width: 600px) {
     .cell { width: 34px; height: 34px; }

@@ -7,6 +7,8 @@ const winScreen = document.getElementById("win-screen");
 const winImage = document.getElementById("win-image");
 const flagModeButton = document.getElementById("flag-mode");
 const devModeButton = document.getElementById("dev-mode");
+const gameOverScreen = document.getElementById("game-over-screen");
+const gameOverResetButton = document.getElementById("game-over-reset");
 const ez = document.getElementById("ezz");
 const mid = document.getElementById("midd");
 const hard = document.getElementById("hardd");
@@ -36,6 +38,10 @@ mid.addEventListener("click", () => startGame(16, 16, 40));
 hard.addEventListener("click", () => startGame(30, 30, 99));
 
 resetButton.addEventListener("click", () => {
+    if (currentRows !== null) startGame(currentRows, currentColumn, currentBombCount);
+});
+
+gameOverResetButton.addEventListener("click", () => {
     if (currentRows !== null) startGame(currentRows, currentColumn, currentBombCount);
 });
 
@@ -189,7 +195,7 @@ function reveal(index) {
             gameOver = true;
             stopTimer();
             revealBombs();
-            requestAnimationFrame(() => requestAnimationFrame(() => alert("遊戲結束！")));
+            gameOverScreen.hidden = false;
             return;
         }
 
@@ -238,6 +244,7 @@ function startGame(rows, column, bombCount) {
     board.classList.toggle("dev-mode", devMode);
     winScreen.hidden = true;
     winImage.hidden = true;
+    gameOverScreen.hidden = true;
     showRecord();
 
     for (let i = 0; i < rows * column; i++) {
